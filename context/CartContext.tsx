@@ -10,6 +10,7 @@ type CartContextType = {
     addToCart: (product: Product) => void;
     removeFromCart: (id: string) => void;
     updateQuantity: (id: string, quantity: number) => void;
+    isInCartPage: boolean;
     total: number;
 };
 
@@ -17,6 +18,7 @@ const CartContext = createContext<CartContextType | null>(null);
 
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     const [cart, setCart] = useState<CartItem[]>([]);
+    const [isInCartPage, setIsInCartPage] = useState<boolean>(true);
 
     const addToCart = (product: Product) => {
         setCart(prev => {
@@ -43,7 +45,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
     return (
-        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, total }}>
+        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, total, isInCartPage }}>
             {children}
         </CartContext.Provider>
     );

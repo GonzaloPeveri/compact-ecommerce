@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import Navbar from "@/components/Navbar";
+import { ProductProvider } from "@/context/ProductContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,12 +41,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="bg-gray-100 text-gray-900">
-        <CartProvider>
-          <Navbar />
-          <div className="max-w-6xl mx-auto p-4">
-            {children}
-          </div>
-        </CartProvider>
+        <ProductProvider>
+          <CartProvider>
+            <Navbar />
+            <div className="max-w-6xl mx-auto p-4">
+              {children}
+            </div>
+          </CartProvider>
+        </ProductProvider>
       </body>
     </html>
   );

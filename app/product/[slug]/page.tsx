@@ -1,38 +1,18 @@
-/*
-import { products } from "@/lib/data";
-import { notFound } from "next/navigation";
-import AddToCartButton from "@/components/AddToCartButton";
-import Image from "next/image";
-
-export default function ProductDetail({ params }: { params: { id: string } }) {
-    const product = products.find(p => p.id === params.id);
-
-    if (!product) return notFound();
-
-    return (
-        <div className="bg-white p-6 rounded-xl shadow">
-            <Image src={product.image} width={300} height={300} className="w-full h-64 object-cover rounded" alt="Placeholder naranja" unoptimized />
-            <h1 className="text-xl font-bold mt-4">{product.name}</h1>
-            <p className="mt-2">{product.description}</p>
-            <p className="mt-2 font-semibold">${product.price}</p>
-            <AddToCartButton product={product} />
-        </div>
-    );
-}*/
-
 "use client";
 
 import { useParams } from "next/navigation";
-import { products } from "@/lib/data";
 import { useCart } from "@/context/CartContext";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import { useProducts } from "@/context/ProductContext";
 
 export default function ProductDetail() {
-    const { id } = useParams(); // ✅ esto reemplaza params.id
+    const { products } = useProducts();
+    const params = useParams();
+    const slug = params.slug;
     const { addToCart } = useCart();
 
-    const product = products.find((p) => p.id === id);
+    const product = products.find((p) => p.slug === slug);
 
     if (!product) return notFound();
 
