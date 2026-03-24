@@ -29,7 +29,7 @@ export const images: Image[] = [
     {
         id: "5",
         name: "Mousepad",
-        image: "https://www.istockphoto.com/photo/red-mouse-pad-gm172993109-7391984?utm_source=unsplash&utm_medium=affiliate&utm_campaign=srp_photos_bottom&utm_content=https%3A%2F%2Funsplash.com%2Fes%2Fs%2Ffotos%2Fmousepad&utm_term=mousepad%3A%3A%3A%3A3d3815c4-f486-4a28-a709-afa9ac865099"
+        image: "https://cdn.pixabay.com/photo/2021/04/07/16/13/gaming-mouse-6159550_1280.jpg"
     },
     {
         id: "6",

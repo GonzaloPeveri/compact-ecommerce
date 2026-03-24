@@ -3,14 +3,32 @@
 import { useState, useRef, useEffect } from "react";
 import { images } from "@/lib/images";
 
-export default function AddImageDropdown({ selectedImage, setSelectedImage, changeImage, showImage, setShowImage, openImageDropdown, setOpenImageDropdown }) {
+interface AddImageDropdownProps {
+    selectedImage: number;
+    setSelectedImage: (index: number) => void;
+    changeImage: (index: number) => void;
+    showImage: number;
+    setShowImage: (index: number) => void;
+    openImageDropdown: boolean;
+    setOpenImageDropdown: (open: boolean) => void;
+}
 
-    const ref = useRef(null);
+export default function AddImageDropdown({
+    selectedImage,
+    setSelectedImage,
+    changeImage,
+    showImage,
+    setShowImage,
+    openImageDropdown,
+    setOpenImageDropdown
+}: AddImageDropdownProps) {
+
+    const ref = useRef<HTMLDivElement>(null);
 
     // cerrar al hacer click afuera
     useEffect(() => {
         function handleClickOutside(e: MouseEvent) {
-            if (ref.current && !ref.current.contains(e.target)) {
+            if (ref.current && !ref.current.contains(e.target as Node)) {
                 setOpenImageDropdown(false);
             }
         }
@@ -28,7 +46,7 @@ export default function AddImageDropdown({ selectedImage, setSelectedImage, chan
                 ${sImg ? 'text-black' : 'text-[#9ca3af]'}
                 `}
             >
-                {sImg ? "Image:" + images[selectedImage].name : "Add Image"}
+                {sImg ? "Image: " + images[selectedImage].name : "Add Image"}
 
             </button>
             {openImageDropdown && (
